@@ -46,7 +46,6 @@ import java.util.logging.Logger;
 import org.argouml.kernel.Project;
 import org.argouml.uml.diagram.DiagramSettings;
 import org.tigris.gef.presentation.Fig;
-import org.tigris.gef.presentation.FigGroup;
 
 /**
  * A Fig which contains other Figs.  ArgoUMLs version of GEF's FigGroup. <p>
@@ -55,7 +54,7 @@ import org.tigris.gef.presentation.FigGroup;
  *
  * @author Tom Morris <tfmorris@gmail.com>
  */
-public abstract class ArgoFigGroup extends FigGroup implements ArgoFig {
+public abstract class ArgoFigGroup extends FigGroupWithLayoutBounds  implements ArgoFig {
 
     private static final Logger LOG =
         Logger.getLogger(ArgoFigGroup.class.getName());
@@ -73,6 +72,19 @@ public abstract class ArgoFigGroup extends FigGroup implements ArgoFig {
         super();
         super.setOwner(owner);
         settings = renderSettings;
+    }
+
+    /**
+     * Updates the group geometry after its children have been laid out.
+     * GEF's setBounds also resizes the children and calls calcBounds again.
+     */
+    protected final void updateGroupBounds(
+            int x, int y, int width, int height) {
+        java.awt.Rectangle oldBounds = getBounds();
+
+        updateBoundsFromLayout(x, y, width, height);
+
+        firePropChange("bounds", oldBounds, getBounds());
     }
 
     /**
