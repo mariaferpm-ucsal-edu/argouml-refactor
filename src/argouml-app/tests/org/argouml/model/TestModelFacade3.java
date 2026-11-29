@@ -76,7 +76,7 @@ public class TestModelFacade3 extends TestCase {
         TestSuite suite = new TestSuite("Tests for "
                 + TestModelFacade3.class.getPackage().getName());
         
-        Method methods[] = Facade.class.getDeclaredMethods();
+        Method methods[] = Facade.class.getMethods();
         
         for (int i = 0; i < methods.length; i++) {
             suite.addTest(new TestModelFacade3(methods[i]));
