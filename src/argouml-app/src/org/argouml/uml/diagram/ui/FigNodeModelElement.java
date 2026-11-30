@@ -493,6 +493,7 @@ public abstract class FigNodeModelElement
      * @return the cloned figure
      */
     @Override
+    @SuppressWarnings("squid:S1182")
     public Object clone() {
         final FigNodeModelElement clone = (FigNodeModelElement) super.clone();
 
@@ -1937,6 +1938,18 @@ public abstract class FigNodeModelElement
             return;
         }
         super.calcBounds();
+    }
+
+    /**
+     * Records the exact bounds calculated by a subclass layout.
+     * The caller handles bounds notifications and edge updates.
+     */
+    protected final void updateBoundsFromLayout(
+            int x, int y, int width, int height) {
+        _x = x;
+        _y = y;
+        _w = width;
+        _h = height;
     }
 
     /**

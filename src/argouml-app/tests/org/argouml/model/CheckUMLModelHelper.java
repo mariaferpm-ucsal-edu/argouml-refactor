@@ -182,7 +182,7 @@ public final class CheckUMLModelHelper {
             try {
                 // Now get the factory implementation method to be invoked
                 isAMethod =
-                    Facade.class.getDeclaredMethod(
+                    Facade.class.getMethod(
                             isAMethodName,
                             new Class[] {Object.class});
             } catch (NoSuchMethodException e) {

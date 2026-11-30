@@ -39,6 +39,7 @@
 package org.argouml.core.propertypanels.ui;
 
 import org.argouml.model.Model;
+import org.argouml.model.UseCasesFacade;
 
 /**
  * @since Oct 7, 2002
@@ -58,14 +59,16 @@ class UMLUseCaseIncludeListModel extends UMLModelElementListModel {
      * @see org.argouml.uml.ui.UMLModelElementListModel2#buildModelList()
      */
     protected void buildModelList() {
-        setAllElements(Model.getFacade().getIncludes(getTarget()));
+        UseCasesFacade facade = Model.getFacade();
+        setAllElements(facade.getIncludes(getTarget()));
     }
 
     /*
      * @see org.argouml.uml.ui.UMLModelElementListModel2#isValidElement(Object)
      */
     protected boolean isValidElement(Object o) {
-        return Model.getFacade().getIncludes(getTarget()).contains(o);
+        UseCasesFacade facade = Model.getFacade();
+        return facade.getIncludes(getTarget()).contains(o);
     }
 
 }
