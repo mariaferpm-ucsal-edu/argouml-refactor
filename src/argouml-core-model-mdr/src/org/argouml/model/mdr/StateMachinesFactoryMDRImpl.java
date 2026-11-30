@@ -106,8 +106,8 @@ class StateMachinesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
         modelImpl = implementation;
     }
 
-    private StateMachinesPackage getSmPackage() {
-        return modelImpl.getUmlPackage().getStateMachines();
+       private StateMachinesPackage getSmPackage() {
+        return modelImpl.getStateMachinesPackage();
     }
 
 

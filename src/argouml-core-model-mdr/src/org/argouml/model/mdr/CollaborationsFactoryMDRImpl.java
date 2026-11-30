@@ -98,7 +98,7 @@ class CollaborationsFactoryMDRImpl extends AbstractUmlModelFactoryMDR
     }
     
     private CollaborationsPackage getCollabPkg() {
-        return modelImpl.getUmlPackage().getCollaborations();
+        return modelImpl.getCollaborationsPackage();
     }
 
 

@@ -90,34 +90,34 @@ class DataTypesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
 
 
     public ActionExpression createActionExpression(String language, String body) {
-        ActionExpression myActionExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getActionExpression()
-                .createActionExpression(language, body);
+        ActionExpression myActionExpression = modelImpl.getDataTypesPackage()
+        .getActionExpression()
+        .createActionExpression(language, body);
         super.initialize(myActionExpression);
         return myActionExpression;
     }
 
 
     public ArgListsExpression createArgListsExpression(String language, String body) {
-        ArgListsExpression myArgListsExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getArgListsExpression()
-                .createArgListsExpression(language, body);
-        super.initialize(myArgListsExpression);
-        return myArgListsExpression;
-    }
+    ArgListsExpression myArgListsExpression = modelImpl.getDataTypesPackage()
+            .getArgListsExpression()
+            .createArgListsExpression(language, body);
+    super.initialize(myArgListsExpression);
+    return myArgListsExpression;
+}
 
 
     public BooleanExpression createBooleanExpression(String language, String body) {
-        BooleanExpression myBooleanExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getBooleanExpression()
-                .createBooleanExpression(language, body);
-        super.initialize(myBooleanExpression);
-        return myBooleanExpression;
-    }
+    BooleanExpression myBooleanExpression = modelImpl.getDataTypesPackage()
+            .getBooleanExpression()
+            .createBooleanExpression(language, body);
+    super.initialize(myBooleanExpression);
+    return myBooleanExpression;
+}
 
 
     public Expression createExpression(String language, String body) {
-        Expression myExpression = modelImpl.getUmlPackage().getDataTypes()
+        Expression myExpression = modelImpl.getDataTypesPackage()
                 .getExpression().createExpression(language, body);
         super.initialize(myExpression);
         return myExpression;
@@ -125,57 +125,57 @@ class DataTypesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
 
 
     public IterationExpression createIterationExpression(String language, String body) {
-        IterationExpression myIterationExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getIterationExpression()
-                .createIterationExpression(language, body);
-        super.initialize(myIterationExpression);
-        return myIterationExpression;
-    }
+    IterationExpression myIterationExpression = modelImpl.getDataTypesPackage()
+            .getIterationExpression()
+            .createIterationExpression(language, body);
+    super.initialize(myIterationExpression);
+    return myIterationExpression;
+}
 
 
     public MappingExpression createMappingExpression(String language, String body) {
-        MappingExpression myMappingExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getMappingExpression().createMappingExpression(
-                        language, body);
-        super.initialize(myMappingExpression);
-        return myMappingExpression;
-    }
+    MappingExpression myMappingExpression = modelImpl.getDataTypesPackage()
+            .getMappingExpression().createMappingExpression(
+                    language, body);
+    super.initialize(myMappingExpression);
+    return myMappingExpression;
+}
 
 
     public ObjectSetExpression createObjectSetExpression(String language, String body) {
-        ObjectSetExpression myObjectSetExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getObjectSetExpression()
-                .createObjectSetExpression(language, body);
-        super.initialize(myObjectSetExpression);
-        return myObjectSetExpression;
-    }
+    ObjectSetExpression myObjectSetExpression = modelImpl.getDataTypesPackage()
+            .getObjectSetExpression()
+            .createObjectSetExpression(language, body);
+    super.initialize(myObjectSetExpression);
+    return myObjectSetExpression;
+}
 
 
     public ProcedureExpression createProcedureExpression(String language, String body) {
-        ProcedureExpression myProcedureExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getProcedureExpression()
-                .createProcedureExpression(language, body);
-        super.initialize(myProcedureExpression);
-        return myProcedureExpression;
-    }
+    ProcedureExpression myProcedureExpression = modelImpl.getDataTypesPackage()
+            .getProcedureExpression()
+            .createProcedureExpression(language, body);
+    super.initialize(myProcedureExpression);
+    return myProcedureExpression;
+}
 
 
     public TimeExpression createTimeExpression(String language, String body) {
-        TimeExpression myTimeExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getTimeExpression()
-                .createTimeExpression(language, body);
-        super.initialize(myTimeExpression);
-        return myTimeExpression;
-    }
+    TimeExpression myTimeExpression = modelImpl.getDataTypesPackage()
+            .getTimeExpression()
+            .createTimeExpression(language, body);
+    super.initialize(myTimeExpression);
+    return myTimeExpression;
+}
 
 
     public TypeExpression createTypeExpression(String language, String body) {
-        TypeExpression myTypeExpression = modelImpl.getUmlPackage()
-                .getDataTypes().getTypeExpression()
-                .createTypeExpression(language, body);
-        super.initialize(myTypeExpression);
-        return myTypeExpression;
-    }
+    TypeExpression myTypeExpression = modelImpl.getDataTypesPackage()
+            .getTypeExpression()
+            .createTypeExpression(language, body);
+    super.initialize(myTypeExpression);
+    return myTypeExpression;
+}
 
 
     @Deprecated
@@ -184,7 +184,7 @@ class DataTypesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
     }
 
     Multiplicity createMultiplicityInternal(int lower, int upper) {
-        Multiplicity multiplicity = modelImpl.getUmlPackage().getDataTypes()
+        Multiplicity multiplicity = modelImpl.getDataTypesPackage()
                 .getMultiplicity().createMultiplicity();
         LOG.log(Level.FINE, "Multiplicity created for range {0}.. {1}", new Object[]{lower, upper});
         multiplicity.getRange().add(createMultiplicityRange(lower, upper));
@@ -205,7 +205,7 @@ class DataTypesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
     }
 
     Multiplicity createMultiplicityInternal(final List<MultiplicityRange> range) {
-        Multiplicity multiplicity = modelImpl.getUmlPackage().getDataTypes()
+        Multiplicity multiplicity = modelImpl.getDataTypesPackage()
                 .getMultiplicity().createMultiplicity();
         LOG.log(Level.FINE, "Multiplicity created for list {0}", range);
         multiplicity.getRange().addAll(range);
@@ -271,7 +271,7 @@ class DataTypesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
     public MultiplicityRange createMultiplicityRange(final int lower,
             final int upper) {
         MultiplicityRange range =
-            modelImpl.getUmlPackage().getDataTypes().getMultiplicityRange()
+            modelImpl.getDataTypesPackage().getMultiplicityRange()
                 .createMultiplicityRange(lower, upper);
         return range;
     }

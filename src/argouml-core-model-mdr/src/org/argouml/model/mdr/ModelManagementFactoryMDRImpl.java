@@ -38,8 +38,6 @@
 
 package org.argouml.model.mdr;
 
-import javax.jmi.reflect.InvalidObjectException;
-
 import org.argouml.model.ModelManagementFactory;
 import org.omg.uml.foundation.core.ModelElement;
 import org.omg.uml.foundation.core.Namespace;
@@ -97,16 +95,8 @@ final class ModelManagementFactoryMDRImpl extends
     }
 
     private ModelManagementPackage getModelManagementPackage() {
-        org.omg.uml.UmlPackage umlPackage = modelImpl.getUmlPackage();
-        if (umlPackage == null) {
-            return null;
-        }
-        try {
-            return umlPackage.getModelManagement();
-        } catch (InvalidObjectException e) {
-            return null;
-        }
-    }
+    return modelImpl.getModelManagementPackageIfAvailable();
+}
 
     @Deprecated
     public void setRootModel(Object rootModel) {

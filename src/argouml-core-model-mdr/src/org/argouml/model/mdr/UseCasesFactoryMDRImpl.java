@@ -79,43 +79,40 @@ class UseCasesFactoryMDRImpl extends AbstractUmlModelFactoryMDR
 
 
     public Extend createExtend() {
-        Extend myExtend = modelImpl.getUmlPackage().getUseCases().getExtend().
-            createExtend();
+        Extend myExtend = modelImpl.getUseCasesPackage()
+                .getExtend().createExtend();
         super.initialize(myExtend);
         return myExtend;
     }
 
 
-    public ExtensionPoint createExtensionPoint() {
-        ExtensionPoint myExtensionPoint = modelImpl.getUmlPackage().
-            getUseCases().getExtensionPoint().createExtensionPoint();
+       public ExtensionPoint createExtensionPoint() {
+        ExtensionPoint myExtensionPoint = modelImpl.getUseCasesPackage()
+                .getExtensionPoint().createExtensionPoint();
         super.initialize(myExtensionPoint);
         return myExtensionPoint;
     }
 
-
-    public Actor createActor() {
-        Actor myActor = modelImpl.getUmlPackage().getUseCases().getActor().
-            createActor();
+        public Actor createActor() {
+        Actor myActor = modelImpl.getUseCasesPackage()
+                .getActor().createActor();
         super.initialize(myActor);
         return myActor;
     }
 
 
-    public Include createInclude() {
-        Include myInclude = modelImpl.getUmlPackage().getUseCases()
+        public Include createInclude() {
+        Include myInclude = modelImpl.getUseCasesPackage()
                 .getInclude().createInclude();
         super.initialize(myInclude);
         return myInclude;
     }
 
-
-    public UseCase createUseCase() {
-        UseCase myUseCase = modelImpl.getUmlPackage().getUseCases()
+        public UseCase createUseCase() {
+        UseCase myUseCase = modelImpl.getUseCasesPackage()
                 .getUseCase().createUseCase();
         super.initialize(myUseCase);
         return myUseCase;
-
     }
 
 

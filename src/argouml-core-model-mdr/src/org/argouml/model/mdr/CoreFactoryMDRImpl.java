@@ -156,7 +156,7 @@ class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
     }
 
     private CorePackage getCorePackage() {
-        return modelImpl.getUmlPackage().getCore();
+        return modelImpl.getCorePackage();
     }
 
     public Abstraction createAbstraction() {
@@ -195,9 +195,12 @@ class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
 
 
     @Deprecated
-    public UmlAssociation createAssociation() {
-        return createAssociation(modelImpl.getUmlPackage());
-    }
+public UmlAssociation createAssociation() {
+    UmlAssociation assoc = getCorePackage().getUmlAssociation()
+            .createUmlAssociation();
+    super.initialize(assoc);
+    return assoc;
+}
 
 
     public UmlAssociation createAssociation(Object extent) {
@@ -238,8 +241,10 @@ class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
 
 
     public UmlClass createClass() {
-        return createClass(modelImpl.getUmlPackage());
-    }
+    UmlClass myClass = getCorePackage().getUmlClass().createUmlClass();
+    super.initialize(myClass);
+    return myClass;
+}
 
     public UmlClass createClass(org.omg.uml.UmlPackage extent) {
         UmlClass myClass = extent.getCore().getUmlClass().createUmlClass();
@@ -336,9 +341,12 @@ class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
     }
 
     @Deprecated
-    public Generalization createGeneralization() {
-        return createGeneralization(modelImpl.getUmlPackage());
-    }
+public Generalization createGeneralization() {
+    Generalization myGeneralization = getCorePackage()
+            .getGeneralization().createGeneralization();
+    super.initialize(myGeneralization);
+    return myGeneralization;
+}
 
     public Generalization createGeneralization(Object extent) {
         Generalization myGeneralization = ((org.omg.uml.UmlPackage) extent)
@@ -406,8 +414,11 @@ class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
 
 
     public TemplateArgument createTemplateArgument() {
-        return createTemplateArgument(modelImpl.getUmlPackage());
-    }
+    TemplateArgument obj = getCorePackage().getTemplateArgument()
+            .createTemplateArgument();
+    super.initialize(obj);
+    return obj;
+}
 
       private  TemplateArgument createTemplateArgument(
               org.omg.uml.UmlPackage extent) {
@@ -419,8 +430,11 @@ class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
 
 
     public TemplateParameter createTemplateParameter() {
-        return createTemplateParameter(modelImpl.getUmlPackage());
-    }
+    TemplateParameter myTemplateParameter = getCorePackage()
+            .getTemplateParameter().createTemplateParameter();
+    super.initialize(myTemplateParameter);
+    return myTemplateParameter;
+}
 
     private TemplateParameter createTemplateParameter(
             org.omg.uml.UmlPackage extent) {

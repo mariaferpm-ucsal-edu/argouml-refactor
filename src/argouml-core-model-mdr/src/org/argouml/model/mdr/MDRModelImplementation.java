@@ -103,6 +103,14 @@ import org.netbeans.api.mdr.MDRepository;
 import org.netbeans.api.xmi.XMIReader;
 import org.netbeans.api.xmi.XMIReaderFactory;
 import org.omg.uml.UmlPackage;
+import org.omg.uml.behavioralelements.activitygraphs.ActivityGraphsPackage;
+import org.omg.uml.behavioralelements.collaborations.CollaborationsPackage;
+import org.omg.uml.behavioralelements.commonbehavior.CommonBehaviorPackage;
+import org.omg.uml.foundation.core.CorePackage;
+import org.omg.uml.foundation.datatypes.DataTypesPackage;
+import org.omg.uml.modelmanagement.ModelManagementPackage;
+import org.omg.uml.behavioralelements.statemachines.StateMachinesPackage;
+import org.omg.uml.behavioralelements.usecases.UseCasesPackage;
 import org.xml.sax.InputSource;
 
 /**
@@ -237,6 +245,89 @@ public class MDRModelImplementation implements ModelImplementation {
         }
     }
 
+     /**
+     * Returns the ActivityGraphs package for the current UML model.
+     *
+     * @return the ActivityGraphs package
+     */
+    ActivityGraphsPackage getActivityGraphsPackage() {
+        return getUmlPackage().getActivityGraphs();
+    }
+
+    /**
+     * Returns the Collaborations package for the current UML model.
+     *
+     * @return the Collaborations package
+     */
+    CollaborationsPackage getCollaborationsPackage() {
+        return getUmlPackage().getCollaborations();
+    }
+    /**
+     * Returns the CommonBehavior package for the current UML model.
+     *
+     * @return the CommonBehavior package
+     */
+    CommonBehaviorPackage getCommonBehaviorPackage() {
+        return getUmlPackage().getCommonBehavior();
+    }
+    /**
+     * Returns the Core package for the current UML model.
+     *
+     * @return the Core package
+     */
+    CorePackage getCorePackage() {
+        return getUmlPackage().getCore();
+    }
+    /**
+ * Returns the core package if a UML package is available.
+ *
+ * @return the core package, or null if no UML package is available
+ */
+CorePackage getCorePackageIfAvailable() {
+    UmlPackage umlPackage = getUmlPackage();
+    return umlPackage == null ? null : umlPackage.getCore();
+}
+    /**
+     * Returns the DataTypes package for the current UML model.
+     *
+     * @return the DataTypes package
+     */
+    DataTypesPackage getDataTypesPackage() {
+        return getUmlPackage().getDataTypes();
+    }
+    /**
+ * Returns the model management package if a UML package is available.
+ *
+ * @return the model management package, or null if unavailable
+ */
+ModelManagementPackage getModelManagementPackageIfAvailable() {
+    UmlPackage umlPackage = getUmlPackage();
+    if (umlPackage == null) {
+        return null;
+    }
+    try {
+        return umlPackage.getModelManagement();
+    } catch (InvalidObjectException e) {
+        return null;
+    }
+}
+    /**
+     * Returns the state machines package.
+     *
+     * @return the state machines package
+     */
+    StateMachinesPackage getStateMachinesPackage() {
+        return getUmlPackage().getStateMachines();
+    }
+        /**
+     * Returns the use cases package.
+     *
+     * @return the use cases package
+     */
+    UseCasesPackage getUseCasesPackage() {
+        return getUmlPackage().getUseCases();
+    }
+
     /**
      * @return Returns the root UML Factory package for user model.
      * @deprecated for 0.26. Use RefObject.refOutermostPackage instead if at all
@@ -244,7 +335,7 @@ public class MDRModelImplementation implements ModelImplementation {
      *             additional infrastructure work is required in the ArgoUML app
      *             before this will be possible.
      */
-    public UmlPackage getUmlPackage() {
+    UmlPackage getUmlPackage() {
         synchronized (extents) {
             if (umlPackage == null) {
                 LOG.log(Level.FINE, "umlPackage is null - no current extent");
