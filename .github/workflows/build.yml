@@ -45,7 +45,7 @@ jobs:
                 mvn -B verify
                 org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
                 -Dsonar.projectKey=mariaferpm-ucsal-edu_argouml-refactor
-                -Dsonar.projectVersion=baseline-antes
+                -Dsonar.projectVersion=baseline-depois
 
       - name: Upload test reports
         if: failure() || cancelled()
