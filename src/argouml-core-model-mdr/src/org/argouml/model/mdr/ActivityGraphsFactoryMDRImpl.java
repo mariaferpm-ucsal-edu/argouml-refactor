@@ -85,50 +85,46 @@ class ActivityGraphsFactoryMDRImpl extends AbstractUmlModelFactoryMDR
     }
 
 
-    public ActionState createActionState() {
-        ActionState myActionState = modelImpl.getUmlPackage()
-                .getActivityGraphs().getActionState().createActionState();
+        public ActionState createActionState() {
+        ActionState myActionState = modelImpl.getActivityGraphsPackage()
+                .getActionState().createActionState();
         super.initialize(myActionState);
         return myActionState;
     }
-
-
-    public ActivityGraph createActivityGraph() {
-        ActivityGraph myActivityGraph = modelImpl.getUmlPackage().
-            getActivityGraphs().getActivityGraph().createActivityGraph();
+        public ActivityGraph createActivityGraph() {
+        ActivityGraph myActivityGraph = modelImpl.getActivityGraphsPackage()
+                .getActivityGraph().createActivityGraph();
         super.initialize(myActivityGraph);
         return myActivityGraph;
     }
 
-
     public CallState createCallState() {
-        CallState myCallState = modelImpl.getUmlPackage().getActivityGraphs().
+        CallState myCallState = modelImpl.getActivityGraphsPackage().
             getCallState().createCallState();
         super.initialize(myCallState);
         return myCallState;
     }
 
-
     public ClassifierInState createClassifierInState() {
-        ClassifierInState myClassifierInState = modelImpl.getUmlPackage().
-            getActivityGraphs().getClassifierInState().
-                createClassifierInState();
+        ClassifierInState myClassifierInState =
+                modelImpl.getActivityGraphsPackage()
+                        .getClassifierInState().createClassifierInState();
         super.initialize(myClassifierInState);
         return myClassifierInState;
     }
 
 
     public ObjectFlowState createObjectFlowState() {
-        ObjectFlowState myObjectFlowState = modelImpl.getUmlPackage().
-            getActivityGraphs().getObjectFlowState().
-                createObjectFlowState();
+        ObjectFlowState myObjectFlowState =
+                modelImpl.getActivityGraphsPackage()
+                        .getObjectFlowState().createObjectFlowState();
         super.initialize(myObjectFlowState);
         return myObjectFlowState;
     }
 
 
     public Partition createPartition() {
-        Partition myPartition = modelImpl.getUmlPackage().getActivityGraphs().
+        Partition myPartition = modelImpl.getActivityGraphsPackage().
             getPartition().createPartition();
         super.initialize(myPartition);
         return myPartition;
@@ -137,7 +133,7 @@ class ActivityGraphsFactoryMDRImpl extends AbstractUmlModelFactoryMDR
 
     public SubactivityState createSubactivityState() {
         SubactivityState mySubactivityState =
-                modelImpl.getUmlPackage().getActivityGraphs()
+                modelImpl.getActivityGraphsPackage()
                         .getSubactivityState().createSubactivityState();
         super.initialize(mySubactivityState);
         return mySubactivityState;

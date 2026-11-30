@@ -132,7 +132,7 @@ class CommonBehaviorFactoryMDRImpl extends AbstractUmlModelFactoryMDR
     }
 
     private CommonBehaviorPackage getCbPackage() {
-        return modelImpl.getUmlPackage().getCommonBehavior();
+        return modelImpl.getCommonBehaviorPackage();
     }
 
     public CallAction createCallAction() {

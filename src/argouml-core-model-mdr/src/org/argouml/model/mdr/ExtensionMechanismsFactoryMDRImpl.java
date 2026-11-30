@@ -90,8 +90,8 @@ class ExtensionMechanismsFactoryMDRImpl extends
      * @see org.argouml.model.ExtensionMechanismsFactory#createTaggedValue()
      */
     public TaggedValue createTaggedValue() {
-        TaggedValue tv = modelImpl.getUmlPackage().getCore().getTaggedValue().
-                createTaggedValue();
+        TaggedValue tv = modelImpl.getCorePackage().getTaggedValue()
+        .createTaggedValue();
         super.initialize(tv);
         return tv;
     }
@@ -108,8 +108,8 @@ class ExtensionMechanismsFactoryMDRImpl extends
         }
         
         // Look for a TagDefinition matching the given name
-        for (Iterator i = modelImpl.getUmlPackage().getCore().getTagDefinition()
-                .refAllOfClass().iterator(); i.hasNext();) {
+        for (Iterator i = modelImpl.getCorePackage().getTagDefinition()
+        .refAllOfClass().iterator(); i.hasNext();) {
             TagDefinition td = (TagDefinition) i.next();
             if (tagName.equals(td.getName())) {
                 return td;
@@ -201,12 +201,12 @@ class ExtensionMechanismsFactoryMDRImpl extends
      * @return an initialized stereotype.
      */
     private Stereotype buildStereotype(String text) {
-        Stereotype stereotype = modelImpl.getUmlPackage().getCore().
-                getStereotype().createStereotype();
-        super.initialize(stereotype);
-        stereotype.setName(text);
-        return stereotype;
-    }
+    Stereotype stereotype = modelImpl.getCorePackage()
+            .getStereotype().createStereotype();
+    super.initialize(stereotype);
+    stereotype.setName(text);
+    return stereotype;
+}
 
 
     public Stereotype buildStereotype(String text, Object namespace) {
@@ -390,20 +390,19 @@ class ExtensionMechanismsFactoryMDRImpl extends
 
 
     public Object createTagDefinition() {
-        TagDefinition td = modelImpl.getUmlPackage().getCore()
-                .getTagDefinition().createTagDefinition();
-        super.initialize(td);
-        return td;
-    }
+    TagDefinition td = modelImpl.getCorePackage()
+            .getTagDefinition().createTagDefinition();
+    super.initialize(td);
+    return td;
+}
     
 
     public Object createStereotype() {
-        Stereotype st = modelImpl.getUmlPackage().getCore().getStereotype()
-            .createStereotype();
-        super.initialize(st);
-        return st;
-    }
-
+    Stereotype st = modelImpl.getCorePackage()
+            .getStereotype().createStereotype();
+    super.initialize(st);
+    return st;
+}
 
     public Object copyTagDefinition(Object anElement, Object aNs) {
         if (!(anElement instanceof TagDefinition)) {

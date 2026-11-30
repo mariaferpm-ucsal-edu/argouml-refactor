@@ -2198,20 +2198,22 @@ class FacadeMDRImpl implements Facade {
     }
 
     public Collection getRootElements() {
-        Collection elements = new ArrayList();
-        org.omg.uml.UmlPackage pkg = modelImpl.getUmlPackage();
-        if (pkg != null) {
-            for (RefObject obj : (Collection<RefObject>) pkg.getCore()
-                    .getElement().refAllOfType()) {
-                if (obj.refImmediateComposite() == null) {
-                    elements.add(obj);
-                }
+    Collection elements = new ArrayList();
+    org.omg.uml.foundation.core.CorePackage corePackage =
+            modelImpl.getCorePackageIfAvailable();
+
+    if (corePackage != null) {
+        for (RefObject obj : (Collection<RefObject>) corePackage
+                .getElement().refAllOfType()) {
+            if (obj.refImmediateComposite() == null) {
+                elements.add(obj);
             }
-        } else {
-            LOG.log(Level.WARNING, "No default extent in getRootElements");
         }
-        return elements;
+    } else {
+        LOG.log(Level.WARNING, "No default extent in getRootElements");
     }
+    return elements;
+}
 
 
     public Object getModelElement(Object handle) {
